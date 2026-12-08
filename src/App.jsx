@@ -5,6 +5,7 @@ import LocalStorageDemo from "./demos/LocalStorageDemo.jsx"
 import WindowSizeDemo from "./demos/WindowSizeDemo.jsx"
 import OnlineStatusDemo from "./demos/OnlineStatusDemo.jsx"
 import KeyPressDemo from "./demos/KeyPressDemo.jsx"
+import ClickOutsideDemo from "./demos/ClickOutsideDemo.jsx"
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       <WindowSizeDemo />
       <OnlineStatusDemo />
       <KeyPressDemo />
+      <ClickOutsideDemo />
     </main>
   )
 }
