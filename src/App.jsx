@@ -1,5 +1,6 @@
 import ToggleDemo from "./demos/ToggleDemo.jsx"
 import DebounceDemo from "./demos/DebounceDemo.jsx"
+import DocumentTitleDemo from "./demos/DocumentTitleDemo.jsx"
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <h1 className="text-3xl font-bold">Build Your Hooks Toolkit</h1>
       <ToggleDemo />
       <DebounceDemo />
+      <DocumentTitleDemo />
     </main>
   )
 }
