@@ -1,16 +1,41 @@
-# React + Vite
+# Build Your Hooks Toolkit
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Class session:** Week 8 – Day 3: Custom Hooks
 
-Currently, two official plugins are available:
+**Author:** Teta Aline
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+One page with eight custom Hooks, each in its own file in `src/hooks/` with a named export, and a small demo for each one:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Hook | Demo |
+| --- | --- |
+| `useToggle(initial)` | Show/hide a panel |
+| `useDebounce(value, delay)` | Live text next to the debounced text |
+| `useDocumentTitle(title)` | Input that changes the browser tab title |
+| `useLocalStorage(key, initialValue)` | A name that survives a page refresh |
+| `useWindowSize()` | Current window width and height |
+| `useOnlineStatus()` | Online / Offline indicator |
+| `useKeyPress(targetKey)` | Shows when Escape is pressed |
+| `useClickOutside(ref, handler)` | Dropdown that closes when you click outside it |
 
-## Expanding the Oxlint configuration
+## How to run it
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Component, plain function, custom Hook
+
+- **Component:** a function whose name starts with a capital letter and returns JSX to show on the screen.
+- **Plain function:** a normal JavaScript function that takes inputs and returns a value, with no Hooks inside, so it can be called anywhere.
+- **Custom Hook:** a function whose name starts with `use` and calls other Hooks (like `useState` or `useEffect`), so several components can reuse the same stateful logic.
+
+## How `useLocalStorage` works
+
+- **Inputs:** `key`, the name it is saved under in localStorage, and `initialValue`, used when nothing is saved yet.
+- **Return value:** `[value, setValue]`, the same shape as `useState`, so a component uses it the same way.
+- **State:** `useState` with a function (lazy init). On the first render only, it reads `localStorage.getItem(key)` and turns the text back into a value with `JSON.parse`. If nothing is saved, or the saved text is broken, the `try/catch` falls back to `initialValue`.
+- **Effect:** every time `key` or `value` changes, it saves `JSON.stringify(value)` to localStorage, inside a `try/catch` in case storage is full or blocked.
+- **Cleanup:** none is needed. Saving to localStorage is a one-off action, not a timer or listener that keeps running.
